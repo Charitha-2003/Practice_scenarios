@@ -1,0 +1,9 @@
+rootProject.name = 'smart-city-transport'
+include('gateway')
+include('eureka-server')
+include('config-server')
+include('route-service')
+include('vehicle-tracking-service')
+include('ticketing-service')
+include('user-service')
+include('notification-service')

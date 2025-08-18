@@ -1,0 +1,32 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: route-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/routes
+    username: routes
+    password: routes
+  jpa:
+    hibernate:
+      ddl-auto: update
+<generator object <genexpr> at 0x7fe7ca4801b0>
+
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: smart-city
+      auto-offset-reset: latest
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+  endpoints:
+    web:
+      exposure:
+        include: "*"

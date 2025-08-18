@@ -1,0 +1,28 @@
+server:
+  port: 8083
+spring:
+  application:
+    name: ticketing-service
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/ticketing
+
+
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: smart-city
+      auto-offset-reset: latest
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+  endpoints:
+    web:
+      exposure:
+        include: "*"

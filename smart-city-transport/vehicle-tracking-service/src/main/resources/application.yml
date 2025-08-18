@@ -1,0 +1,32 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: vehicle-tracking-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/vehicles
+    username: vehicles
+    password: vehicles
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: smart-city
+      auto-offset-reset: latest
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+  endpoints:
+    web:
+      exposure:
+        include: "*"
